@@ -154,24 +154,425 @@ main {
     margin-bottom: 20px;
 }
 
-.badges {
-    background-color: #0D0D0D;
+/* CONTAINER PRINCIPAL E CARD (MANTIDOS OU COM PEQUENOS AJUSTES) */
+.status-card-container {
+    padding: 30px 20px;
+    background-color: #1a1a1a;
     display: flex;
     justify-content: center;
-    padding: 40px;
-    gap: 50px;
+}
+
+.status-card {
+    width: 100%;
+    max-width: 700px; /* Aumentei um pouco para acomodar o novo layout */
+    padding: 20px;
+    background-color: #0d0d0d;
+    border: 2px solid #ff3333;
+    box-shadow: 0 0 15px rgba(255, 51, 51, 0.5);
+    color: #f0f0f0;
+    font-family: monospace, sans-serif;
+    position: relative; /* Importante para posicionar elementos internos, se necessário */
+}
+
+/* CABEÇALHO (DEV LV.01 e Barra de XP com Ano) */
+.status-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center; /* Alinha verticalmente */
+    border-bottom: 1px solid #ff3333;
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+}
+
+.status-level {
+    font-size: 2.5rem; /* Aumentado para mais impacto */
+    font-weight: bold;
+    color: #ff3333;
+    letter-spacing: 3px;
+    text-shadow: 0 0 5px rgba(255, 51, 51, 0.8);
+    flex-shrink: 0; /* Impede que o texto "DEV LV.01" encolha */
+}
+
+/* ÁREA DA BARRA DE XP E ANO */
+.xp-progress-area {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Espaço entre a barra e o ano */
+    width: 65%; /* Ajuste a largura conforme necessário */
+}
+
+.xp-bar-new {
+    flex-grow: 1; /* Faz a barra de XP ocupar o máximo de espaço */
+    height: 18px; /* Altura da barra */
+    background-color: #333;
+    border: 1px solid #ff3333;
+    overflow: hidden; /* Garante que o preenchimento não "vaze" */
+}
+
+.xp-fill-new {
+    width: 70%; /* Nível de preenchimento atual da sua XP */
+    height: 100%;
+    background-color: #ffcc00; /* Laranja/dourado para a barra */
+    /* Removi a sombra verde para a barra dourada */
+}
+
+.xp-year {
+    font-size: 1rem;
+    color: #ffcc00; /* Cor do ano para combinar com a barra */
+    font-weight: bold;
+    flex-shrink: 0; /* Impede que o ano encolha */
+}
+
+/* ==================================== */
+/* 1. CONTAINER GERAL E CARD BASE (HUD) */
+/* ==================================== */
+
+.status-card-container {
+    padding: 30px 20px;
+    background-color: #1a1a1a;
+    display: flex;
+    justify-content: center;
+}
+
+.status-card {
+    width: 100%;
+    max-width: 700px;
+    padding: 20px;
+    background-color: #0d0d0d;
+    /* Borda Neon/Alto Contraste */
+    border: 2px solid #ff3333; 
+    box-shadow: 0 0 15px rgba(255, 51, 51, 0.5); 
+    color: #f0f0f0;
+    font-family: monospace, sans-serif;
+}
+
+/* ==================================== */
+/* 2. CABEÇALHO (LEVEL E XP BAR) */
+/* ==================================== */
+
+.status-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ff3333;
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+}
+
+.status-level {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #ff3333;
+    letter-spacing: 3px;
+    text-shadow: 0 0 5px rgba(255, 51, 51, 0.8);
+    flex-shrink: 0;
+}
+
+/* ÁREA DA BARRA DE XP E ANO (para alinhamento) */
+.xp-progress-area {
+    display: flex;
+    align-items: center;
+    gap: 10px; 
+    width: 65%; 
+}
+
+.xp-bar-new {
+    flex-grow: 1;
+    height: 18px; 
+    background-color: #333;
+    border: 1px solid #ff3333;
+    overflow: hidden;
+    /* Adicionado o texto "XP Acumulada" flutuando sobre a barra */
+    position: relative;
+}
+
+.xp-bar-new::before {
+    content: "XP ACUMULADA";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #f0f0f0;
+    font-size: 0.7rem;
+    font-weight: bold;
+    z-index: 2; /* Garante que o texto fique acima do preenchimento */
+}
+
+.xp-fill-new {
+    width: 70%; /* Nível de preenchimento atual */
+    height: 100%;
+    background-color: #ffcc00; /* Laranja/dourado da barra */
+    transition: width 1s ease-in-out;
+    position: relative;
+    z-index: 1;
+}
+
+.xp-year {
+    font-size: 1rem;
+    color: #ffcc00;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+/* ==================================== */
+/* 3. INVENTÁRIO (BADGES) */
+/* ==================================== */
+
+.inventory-title-new {
+    font-size: 1.1rem;
+    color: #ff3333;
+    margin-bottom: 15px;
+    border-left: 5px solid #ff3333;
+    padding-left: 10px;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+/* WRAPPER PARA OS BADGES E SETAS */
+.inventory-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 0 5px;
+}
+
+/* CONTAINER DE ROLAGEM DOS BADGES */
+.inventory-badges-new {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none; 
+    -ms-overflow-style: none;
+    
+    gap: 15px; 
+    flex-grow: 1;
+    padding-bottom: 5px;
+}
+
+.inventory-badges-new::-webkit-scrollbar {
+    display: none;
+}
+
+/* ==================================== */
+/* 1. CONTAINER GERAL E CARD BASE (HUD) */
+/* ==================================== */
+
+.status-card-container {
+    padding: 30px 20px;
+    background-color: #1a1a1a;
+    display: flex;
+    justify-content: center;
+}
+
+.status-card {
+    width: 100%;
+    max-width: 700px;
+    padding: 20px;
+    background-color: #0d0d0d;
+    border: 2px solid #ff3333; 
+    box-shadow: 0 0 15px rgba(255, 51, 51, 0.5); 
+    color: #f0f0f0;
+    font-family: monospace, sans-serif;
+}
+
+/* ==================================== */
+/* 1. CONTAINER GERAL E CARD BASE (HUD) */
+/* ==================================== */
+
+.status-card-container {
+    padding: 30px 20px;
+    background-color: #1a1a1a;
+    display: flex;
+    justify-content: center;
+}
+
+.status-card {
+    width: 100%;
+    max-width: 700px;
+    padding: 20px;
+    background-color: #0d0d0d;
+    border: 2px solid #ff3333; 
+    box-shadow: 0 0 15px rgba(255, 51, 51, 0.5); 
+    color: #f0f0f0;
+    font-family: monospace, sans-serif;
+}
+
+/* ==================================== */
+/* 2. CABEÇALHO (LEVEL E XP BAR) */
+/* ==================================== */
+
+.status-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ff3333;
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+}
+
+.status-level {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #ff3333;
+    letter-spacing: 3px;
+    text-shadow: 0 0 5px rgba(255, 51, 51, 0.8);
+    flex-shrink: 0;
+}
+
+/* ÁREA DA BARRA DE XP E ANO (para alinhamento) */
+.xp-progress-area {
+    display: flex;
+    align-items: center;
+    gap: 10px; 
+    width: 65%; 
+}
+
+.xp-bar-new {
+    flex-grow: 1;
+    height: 18px; 
+    background-color: #333;
+    border: 1px solid #ff3333;
+    overflow: hidden;
+    position: relative;
+}
+
+
+
+.xp-fill-new {
+    width: 70%;
+    height: 100%;
+    background-color: #ffcc00; 
+    transition: width 1s ease-in-out;
+    position: relative;
+    z-index: 1;
+}
+
+.xp-year {
+    font-size: 1rem;
+    color: #ffcc00;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+/* ==================================== */
+/* 3. INVENTÁRIO (BADGES) */
+/* ==================================== */
+
+.inventory-title-new {
+    font-size: 1.1rem;
+    color: #ff3333;
+    margin-bottom: 15px;
+    border-left: 5px solid #ff3333;
+    padding-left: 10px;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+/* WRAPPER PARA OS BADGES E SETAS */
+.inventory-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    /* Reduzido o gap para aproximar a seta */
+    gap: 5px; 
+    padding: 0 5px; 
+}
+
+/* CONTAINER DE ROLAGEM DOS BADGES */
+.inventory-badges-new {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none; 
+    -ms-overflow-style: none;
+    
+    /* AUMENTADO O ESPAÇO ENTRE OS BADGES */
+    gap: 35px; /* Ajuste para ter mais espaço, se 25px não for suficiente */
+    flex-grow: 1;
+    padding-bottom: 5px;
+}
+
+.inventory-badges-new::-webkit-scrollbar {
+    display: none;
+}
+
+/* ESTILO INDIVIDUAL DO BADGE */
+.game-badge-new {
     text-align: center;
-    margin-top: 40px;
-
+    background-color: #222;
+    padding: 10px;
+    width: 120px; 
+    height: 120px; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #555;
+    cursor: default; /* Mudei para default, já que não é clicável como link */
+    text-decoration: none;
+    color: inherit;
+    flex-shrink: 0; 
+    transition: all 0.2s ease-in-out;
 }
 
-.badges h2 {
-    margin-bottom: 0;
+.game-badge-new:hover {
+    border-color: #ff3333;
+    box-shadow: 0 0 8px rgba(255, 51, 51, 0.6);
+    transform: translateY(-3px);
 }
 
-.badges h3 {
-    margin-top: 0;
+/* CONTÊINER DO ÍCONE (ÁREA DA IMAGEM) */
+.game-badge-new .badge-icon {
+    width: 80%;
+    height: 60px; 
+    margin-bottom: 5px;
+    line-height: 1; 
+    display: flex; 
+    justify-content: center;
+    align-items: center;
 }
+
+/* ESTILO DA IMAGEM DENTRO DO BADGE-ICON */
+.game-badge-new .badge-icon img {
+    max-width: 90%; 
+    max-height: 90%;
+    object-fit: contain; 
+}
+
+/* ESTILO DO TEXTO DO BADGE */
+.game-badge-new .badge-label {
+    font-size: 0.75rem;
+    color: #fff;
+    text-transform: uppercase;
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+/* BOTÕES DE NAVEGAÇÃO */
+.nav-arrow {
+    background-color: #333;
+    color: #ff3333;
+    border: 1px solid #ff3333;
+    padding: 8px 12px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+    flex-shrink: 0;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px; 
+    height: 40px; 
+    border-radius: 3px; 
+}
+
+.nav-arrow:hover {
+    background-color: #ff3333;
+    color: #0d0d0d;
+}
+
+/* REMOVIDO: TODO O CSS RELACIONADO AO MODAL E OVERLAY */
+/* REMOVIDO: O CSS do tooltip personalizado (.game-badge-new::after, etc.) */
 
 /* Minhas habilidades*/
 
