@@ -6,6 +6,7 @@ html {
 body {
     background-color: black;
     color: white;
+    margin: 0; /* Garante que não haja margens indesejadas */
 }
 
 
@@ -34,6 +35,8 @@ nav ul {
     list-style: none;
     display: flex;
     gap: 30px;
+    margin: 0;
+    padding: 0;
 }
 
 nav ul li a {
@@ -55,6 +58,7 @@ nav ul li a.ativo {
 }
 
 /* Main (Home) */
+/*-----------------------------------------------------------------*/
 
 main#home {
     /* ADICIONADO: Espaço para o header fixo não cobrir o conteúdo */
@@ -75,6 +79,7 @@ main {
     border-radius: 10px;
     width: 90%; 
     max-width: 1400px;
+    margin-bottom: 40px; /* Adicionado margem para separar da próxima seção */
 }
 
 .text-content{
@@ -100,6 +105,10 @@ main {
     box-shadow: none;
     display: flex;
     cursor: pointer;
+    text-decoration: none; /* Para usar em tags <a> ou <button> */
+    justify-content: center;
+    align-items: center;
+    font-weight: 600;
 }
 
 .main img{
@@ -130,126 +139,132 @@ main {
 }
 
 /* Sobre-mim */
+/*-----------------------------------------------------------------*/
 
 .sobre-mim {
-    font-size: 1.0em;
     font-family: "Open Sans", sans-serif;
     padding: 60px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
 }
 
 .sobre-mim h1{
     text-align: center;
-    color: #F20530
+    color: #F20530;
+    margin-bottom: 20px;
+    font-size: 2.5em; /* Ajuste o tamanho do título principal */
 }
 
 .sobre-mim h2 {
-    font-size: 4.0em;
+    color: white;
+    margin-bottom: 20px;
 }
 
 .sobre-mim p {
+    max-width: 900px;
+    padding: 0 10%;
+    margin: 0 auto 20px auto;
     text-align: justify;
-    max-width: 1500px;
+}
+
+/* Área de Conquistas (Achievements) */
+/*-----------------------------------------------------------------*/
+
+.achievements-section {
+    padding: 40px 0;
+    display: flex;
     justify-content: center;
-    padding: 0px 10% 0px;
+    width: 100%;
+}
+
+.achievements-wrapper {
+    width: 90%;
+    max-width: 1200px;
+    padding: 20px;
+    background-color: #0D0D0D;
+    border-radius: 10px;
+    border: 1px solid #333;
+}
+
+.inventory-title-new {
+    color: #F20530;
+    font-size: 1.5em;
+    font-weight: bold;
     margin-bottom: 20px;
 }
 
-.badges {
-    background-color: #0D0D0D;
+.inventory-wrapper {
     display: flex;
-    justify-content: center;
-    padding: 40px;
-    gap: 50px;
-    text-align: center;
-    margin-top: 40px;
-
+    align-items: center;
+    gap: 15px;
 }
 
-.badges h2 {
-    margin-bottom: 0;
-}
-
-.badges h3 {
-    margin-top: 0;
-}
-
-/* Minhas habilidades*/
-
-.skills {
-    padding-top: 60px;
-    padding-bottom: 60px;
-}
-
-.skills h1 {
-    color: #F20530;
-    text-align: center;
-    font-family: "Open Sans", sans-serif;
-    margin-top: 40px;
-}
-
-.skills p {
-    text-align: center;
-    font-family: "Open Sans", sans-serif;
-    max-width: 800px;
-    margin: 0 auto 50px auto;
-    padding: 0 20px;
-}
-
-.skill-list-container{
+.inventory-badges-new {
     display: flex;
-    justify-content: center; 
-    flex-wrap: wrap; 
-    gap: 30px; 
-    padding: 20px 50px;
+    gap: 20px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    flex-grow: 1;
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
 }
 
-.skill-card{
-    background-color: #0D0D0D; 
+.inventory-badges-new::-webkit-scrollbar {
+    display: none; /* Chrome, Safari and Opera */
+}
+
+.game-badge-new {
+    background-color: black; 
+    border: 1px solid #444;
+    padding: 15px;
+    border-radius: 8px;
     text-align: center;
     width: 150px; 
-    padding: 20px 10px;
-    border-radius: 10px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    flex-shrink: 0; 
+    transition: border-color 0.3s;
 }
 
-.skill-card h2.skill-title {
-    font-size: 1.1em;
-    font-weight: 600;
-    margin-bottom: 20px;
-    color: white; 
+.game-badge-new:hover {
+    border-color: #F20530;
 }
 
-.skill-icon {
+.badge-icon img {
     width: 60px;
     height: 60px;
     object-fit: contain;
-    margin-bottom: 20px;
-}
-
-.skill-porcentagem {
-    font-size: 1.2em;
-    font-weight: 700;
     margin-bottom: 10px;
+}
+
+.badge-label {
+    font-size: 0.9em;
     color: white;
+    font-weight: 600;
+    display: block;
 }
 
-.barra-de-progresso {
-    background-color: #2e2e2e;
-    width: 100%;
-    height: 8px;
-    border-radius: 4px;
-    overflow: hidden;
+.nav-arrow {
+    background-color: #222;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    font-size: 1.5em;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    height: 60px; /* Ajuste para centralizar com os badges */
+    align-self: center;
+    flex-shrink: 0;
 }
 
-.progress-fill {
-    height: 100%;
-    background-color: #F20530; 
-    border-radius: 4px;
+.nav-arrow:hover {
+    background-color: #F20530;
 }
+
 
 /* Meus projetos*/
+/*-----------------------------------------------------------------*/
 
 .meus-projetos {
     background-color: black; 
@@ -327,6 +342,8 @@ main {
     font-weight: bold;
     align-self: flex-start;
     transition: background-color 0.3s ease;
+    text-decoration: none;
+    text-align: center;
 }
 
 .project-button:hover {
@@ -334,6 +351,7 @@ main {
 }
 
 /* Seção Fale Comigo (Contato) */
+/*-----------------------------------------------------------------*/
 
 .contato {
     padding: 80px 50px;
@@ -415,6 +433,7 @@ main {
     background-color: #a0031f;
 }
 
+/* ⚠️ CORREÇÕES FEITAS AQUI PARA O SPRITE FUNCIONAR */
 .sprite-area {
     flex: 1;
     max-width: 400px; 
@@ -422,44 +441,45 @@ main {
     flex-direction: column;
     justify-content: space-between;
     align-items: flex-end;
-    background-color: #cccccc;
+    background-color: #0D0D0D; /* Corrigido: Fundo escuro conforme o layout */
     height: 500px;
     border-radius: 10px;
     padding: 20px;
     box-sizing: border-box;
     position: relative;
     text-align: center;
-}
-
-.sprite-area::before {
-    content: "Sprite";
-    color: #444;
-    font-size: 2em;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+    overflow: hidden; 
+    border: 1px solid #333; /* Adicionado borda sutil */
 }
 
 .sprite-image {
-    display: none; 
+    /* Corrigido: Removido 'display: none;' */
+    display: block; 
     width: 100%;
     height: 100%;
     object-fit: contain;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1; /* Garante que fique abaixo do logo-footer */
+    padding: 20px; /* Adicionado padding para centralizar visualmente */
+    box-sizing: border-box;
 }
 
 .logo-footer {
     color: #F20530;
     font-size: 1.5em;
     font-weight: bold;
-    margin-top: auto;
     position: absolute;
     bottom: 20px;
     right: 20px;
+    z-index: 10; /* Garante que fique por cima do sprite */
 }
+/* -------------------------------------------------- */
 
 
 /* Media Queries */
+/*-----------------------------------------------------------------*/
 
 @media (max-width: 1024px) {
     /* Projetos para Tablets */
@@ -493,6 +513,11 @@ main {
         padding: 20px 20px;
     }
     
+    nav {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
     .main {
         flex-direction: column;
         text-align: center;
@@ -501,5 +526,9 @@ main {
     .main img {
         width: 200px;
         height: 200px;
+    }
+    
+    .buttons {
+        justify-content: center;
     }
 }
